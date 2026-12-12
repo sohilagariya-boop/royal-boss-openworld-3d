@@ -16,6 +16,12 @@ public class WeaponFireController : MonoBehaviour
 
     private float nextFireTime = 0f;
     private float nextWantedTime = 0f;
+    private PoliceWantedSystem cachedPoliceSystem;
+
+    private void Awake()
+    {
+        cachedPoliceSystem = FindObjectOfType<PoliceWantedSystem>();
+    }
 
     public void FireWeapon()
     {
@@ -33,15 +39,22 @@ public class WeaponFireController : MonoBehaviour
             Rigidbody rb = bullet.GetComponent<Rigidbody>();
             if (rb != null)
             {
-                rb.linearVelocity = firePoint.forward * projectileSpeed;
+                rb.velocity = firePoint.forward * projectileSpeed;
             }
             Destroy(bullet, 3f);
         }
 
-        if (triggerWantedOnFire && Time.time >= nextWantedTime && PoliceWantedSystem.InstanceExists())
+        if (triggerWantedOnFire && Time.time >= nextWantedTime)
         {
             nextWantedTime = Time.time + wantedTriggerInterval;
-            FindAnyObjectByType<PoliceWantedSystem>()?.IncreaseWanted(starsToAdd);
+            if (cachedPoliceSystem == null)
+            {
+                cachedPoliceSystem = FindObjectOfType<PoliceWantedSystem>();
+            }
+            if (cachedPoliceSystem != null)
+            {
+                cachedPoliceSystem.IncreaseWanted(starsToAdd);
+            }
         }
     }
 }
