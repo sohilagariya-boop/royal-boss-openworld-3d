@@ -50,6 +50,7 @@ jobs:
         with:
           targetPlatform: Android
           androidExportType: androidPackage
+          allowDirtyBuild: true
 
       - name: Upload Android Build Artifact
         uses: actions/upload-artifact@v4
